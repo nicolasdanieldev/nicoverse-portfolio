@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0e14">
+  <meta name="robots" content="noindex, follow">
+  <title>404 // BREACH ALERT — NicoVerse</title>
+  <script src="theme-init.js"></script>
+  <link rel="icon" href="nicoverse-mark-96.webp" type="image/webp">
+  <link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body class="error-body page-404">
+  <main class="error-container">
+    <section class="error-card" aria-labelledby="error-title">
+      <div class="error-topbar">
+        <span class="alert-tag">[CRITICAL_WARN // ERR_404]</span>
+        <span class="status-code">STATUS: 404_NOT_FOUND</span>
+      </div>
+      <div class="error-content">
+        <p class="error-code-title" aria-hidden="true">404</p>
+        <h1 class="error-subtitle" id="error-title">BREACH ALERT: ROUTE_UNREACHABLE</h1>
+        <p class="error-description">O nó ou rota solicitada não existe na tabela de endereçamento do NicoVerse Mainframe. O recurso pode ter sido movido, renomeado ou bloqueado por diretivas de segurança.</p>
+
+        <div class="error-terminal" id="diagnostic-terminal" aria-live="polite" aria-label="Saída do diagnóstico">
+          <p><span class="prompt">root@nicoverse:~$</span> analyze_request --target=current_url</p>
+          <p class="term-response">[WARN] Destination URI status: UNKNOWN_HOST</p>
+          <p class="term-response">[INFO] Recommended action: Reroute traffic to home node.</p>
+        </div>
+
+        <div class="diagnostic-actions" aria-label="Comandos de diagnóstico">
+          <button class="diagnostic-command" type="button" data-diagnostic="ping">run ping --target=home</button>
+          <button class="diagnostic-command" type="button" data-diagnostic="trace">run traceroute</button>
+          <button class="diagnostic-command" type="button" data-diagnostic="home">run return_to_base</button>
+        </div>
+
+        <div class="error-actions">
+          <a href="index.html" class="btn btn-primary">&lt;/&gt; RETORNAR AO MAINFRAME</a>
+          <button id="history-back" type="button" class="btn btn-secondary">[←] VOLTAR AO PASSO ANTERIOR</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="network-guard-modal" class="network-guard-modal" hidden role="alertdialog" aria-modal="true" aria-labelledby="net-guard-title" aria-describedby="net-guard-description">
+    <div class="net-guard-content" tabindex="-1">
+      <div class="net-guard-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="pulse-icon">
+          <path d="M1 1l22 22M16.72 11.06A10.94 10.94 0 0119 12.55M5 12.55a10.94 10.94 0 015.17-2.39M10.71 5.05A16 16 0 0122.58 9M1.42 9a15.91 15.91 0 014.7-3.16M8.53 16.11a6 6 0 016.95 0M12 20h.01"/>
+        </svg>
+      </div>
+      <span class="net-alert-badge">[CONNECTION_SEVERED]</span>
+      <h2 id="net-guard-title">REDE INDISPONÍVEL // SYSTEM OFFLINE</h2>
+      <p id="net-guard-description">O portfólio NicoVerse requer uma conexão ativa com a internet para sincronizar módulos de dados e validar regras de segurança.</p>
+      <div class="net-status-box" aria-live="assertive">
+        <span>STATUS: <strong id="net-status-label" class="offline-text">DISCONNECTED</strong></span>
+        <span id="net-reconnect-label" class="ping-loader">Aguardando reconexão...</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="network-guard.js" defer></script>
+  <script src="404.js" defer></script>
+</body>
+</html>
