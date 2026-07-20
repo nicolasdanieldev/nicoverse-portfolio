@@ -29,6 +29,39 @@
   <link rel="stylesheet" href="index.css">
 </head>
 <body>
+  <!-- TELA DE CARREGAMENTO CYBERSECURITY -->
+  <div id="cyber-loader" class="cyber-loader" role="dialog" aria-label="Inicialização do sistema" aria-modal="true" aria-hidden="true" hidden>
+    <div class="loader-overlay-grid" aria-hidden="true"></div>
+    <div class="loader-scanline" aria-hidden="true"></div>
+    <div class="loader-container">
+      <div class="loader-header">
+        <span class="loader-badge">[SYS_BOOT_v2.4]</span>
+        <button id="skip-loader-btn" class="skip-loader-btn" type="button" aria-label="Pular animação de inicialização">ESC / PULAR [▶▶]</button>
+      </div>
+      <div class="loader-brand">
+        <h1 class="loader-glitch-title" data-text="NICOVERSE // SECURITY_OS">NICOVERSE // SECURITY_OS</h1>
+        <p class="loader-subtitle">FULL STACK &amp; APPLIED CYBERSECURITY</p>
+      </div>
+      <div class="loader-terminal-box" aria-label="Log de inicialização do sistema">
+        <div class="terminal-topbar">
+          <span class="loader-dot loader-dot-red" aria-hidden="true"></span>
+          <span class="loader-dot loader-dot-yellow" aria-hidden="true"></span>
+          <span class="loader-dot loader-dot-green" aria-hidden="true"></span>
+          <span class="terminal-title">boot_sequence.sh — bash</span>
+        </div>
+        <div id="loader-log" class="terminal-log-content" aria-live="polite"></div>
+      </div>
+      <div class="loader-progress-wrap">
+        <div class="progress-info">
+          <span id="loader-status-text">Inicializando módulos principais...</span>
+          <span id="loader-percent">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Progresso da inicialização" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="loader-bar" class="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
   <a class="skip-link" href="#main">Ir para o conteúdo principal</a>
 
   <header class="site-header" id="top">
@@ -428,7 +461,25 @@ SCAN_STATUS   :: ACTION_REQUIRED</pre>
       </div>
     </div>
   </footer>
+  <!-- OVERLAY DE CONEXÃO OFF-LINE -->
+  <div id="network-guard-modal" class="network-guard-modal" hidden role="alertdialog" aria-modal="true" aria-labelledby="net-guard-title" aria-describedby="net-guard-description">
+    <div class="net-guard-content" tabindex="-1">
+      <div class="net-guard-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="pulse-icon">
+          <path d="M1 1l22 22M16.72 11.06A10.94 10.94 0 0119 12.55M5 12.55a10.94 10.94 0 015.17-2.39M10.71 5.05A16 16 0 0122.58 9M1.42 9a15.91 15.91 0 014.7-3.16M8.53 16.11a6 6 0 016.95 0M12 20h.01"/>
+        </svg>
+      </div>
+      <span class="net-alert-badge">[CONNECTION_SEVERED]</span>
+      <h2 id="net-guard-title">REDE INDISPONÍVEL // SYSTEM OFFLINE</h2>
+      <p id="net-guard-description">O portfólio NicoVerse requer uma conexão ativa com a internet para sincronizar módulos de dados e validar regras de segurança.</p>
+      <div class="net-status-box" aria-live="assertive">
+        <span>STATUS: <strong id="net-status-label" class="offline-text">DISCONNECTED</strong></span>
+        <span id="net-reconnect-label" class="ping-loader">Aguardando reconexão...</span>
+      </div>
+    </div>
+  </div>
   <script src="i18n.js" defer></script>
+  <script src="network-guard.js" defer></script>
   <script src="index.js" defer></script>
 </body>
 </html>

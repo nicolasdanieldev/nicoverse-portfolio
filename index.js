@@ -966,7 +966,122 @@ function initRecruiterProfile() {
   });
 }
 
+/* ==========================================================================
+   CYBERSECURITY LOADER LOGIC
+   ========================================================================== */
+function initCyberLoader() {
+  const loader = document.getElementById('cyber-loader');
+  if (!loader) return;
+
+  const forceBoot = new URLSearchParams(window.location.search).get('boot') === 'true';
+  let hasBooted = false;
+  try {
+    hasBooted = sessionStorage.getItem('nicoverse-booted') === 'true';
+  } catch {
+    // A sequência ainda funciona quando o armazenamento da sessão é bloqueado.
+  }
+
+  if (hasBooted && !forceBoot) return;
+  if (!navigator.onLine) return;
+
+  const logBox = document.getElementById('loader-log');
+  const progressBar = document.getElementById('loader-bar');
+  const progressTrack = loader.querySelector('[role="progressbar"]');
+  const percentText = document.getElementById('loader-percent');
+  const statusText = document.getElementById('loader-status-text');
+  const skipButton = document.getElementById('skip-loader-btn');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const previousFocus = document.activeElement;
+  const timers = new Set();
+  let currentStep = 0;
+  let finished = false;
+
+  const bootLogs = [
+    { text: '[SYS_INIT] Loading Security Kernel v2.4...', status: 'Inicializando módulos principais', progress: 15 },
+    { text: '[NET_CONN] Establishing TLS 1.3 encrypted tunnel...', status: 'Protegendo handshake', progress: 35 },
+    { text: '[FIREWALL] Validating simulated WAF rules...', status: 'Verificando integridade', progress: 55 },
+    { text: '[DECRYPT] Decompressing UI components & SVG assets...', status: 'Renderizando nós da interface', progress: 80 },
+    { text: '[ACCESS_GRANTED] Clearance level 5 verified. Welcome, Agent.', status: 'Sequência concluída', progress: 100 }
+  ];
+
+  function schedule(callback, delay) {
+    const timer = window.setTimeout(() => {
+      timers.delete(timer);
+      callback();
+    }, delay);
+    timers.add(timer);
+  }
+
+  function handleEscape(event) {
+    if (event.key === 'Escape') finishLoader();
+  }
+
+  function finishLoader() {
+    if (finished) return;
+    finished = true;
+    timers.forEach(timer => window.clearTimeout(timer));
+    timers.clear();
+    document.removeEventListener('keydown', handleEscape);
+    loader.classList.add('is-loaded');
+    loader.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('cyber-boot-active');
+
+    try {
+      sessionStorage.setItem('nicoverse-booted', 'true');
+    } catch {
+      // Não impedir o acesso quando o armazenamento da sessão estiver indisponível.
+    }
+
+    schedule(() => {
+      loader.hidden = true;
+      loader.classList.remove('is-active');
+      if (previousFocus instanceof HTMLElement) previousFocus.focus({ preventScroll: true });
+    }, reduceMotion ? 0 : 520);
+  }
+
+  function runNextStep() {
+    if (finished) return;
+    if (currentStep >= bootLogs.length) {
+      schedule(finishLoader, reduceMotion ? 50 : 400);
+      return;
+    }
+
+    const step = bootLogs[currentStep];
+    if (logBox) {
+      const line = document.createElement('span');
+      const prefix = document.createElement('span');
+      const message = document.createElement('span');
+      line.className = 'log-line';
+      prefix.className = 'prefix';
+      prefix.textContent = '> ';
+      message.className = currentStep === bootLogs.length - 1 ? 'success' : 'warn';
+      message.textContent = step.text;
+      line.append(prefix, message);
+      logBox.appendChild(line);
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    if (progressBar) progressBar.style.width = `${step.progress}%`;
+    if (progressTrack) progressTrack.setAttribute('aria-valuenow', String(step.progress));
+    if (percentText) percentText.textContent = `${step.progress}%`;
+    if (statusText) statusText.textContent = step.status;
+    currentStep += 1;
+    schedule(runNextStep, reduceMotion ? 60 : Math.floor(Math.random() * 250) + 300);
+  }
+
+  loader.hidden = false;
+  loader.setAttribute('aria-hidden', 'false');
+  loader.classList.add('is-active');
+  document.body.classList.add('cyber-boot-active');
+  skipButton?.addEventListener('click', finishLoader, { once: true });
+  document.addEventListener('keydown', handleEscape);
+  skipButton?.focus({ preventScroll: true });
+  schedule(runNextStep, reduceMotion ? 0 : 100);
+}
+
 function init() {
+  initCyberLoader();
+  window.NicoverseNetworkGuard?.init();
   window.NicoverseI18n?.init();
   initTheme();
   initRecruiterMode();
